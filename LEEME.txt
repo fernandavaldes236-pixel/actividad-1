@@ -1,0 +1,1 @@
+Abre index.html para ver toda la actividad en una sola página. Los archivos multimedia están reunidos en la carpeta recursos. Se conservaron los ejercicios y sus estilos; las páginas repetidas de GP-FE-02 se unificaron.

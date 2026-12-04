@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Actividad 1 - Proyecto web unificado</title>
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; padding: 24px; background: #f2edf7; font-family: Arial, sans-serif; color: #241735; }
+.menu-principal { max-width: 1200px; margin: 0 auto 24px; padding: 22px; border-radius: 16px; background: #230f3c; color: white; }
+.menu-principal h1 { margin-top: 0; color: #ffd700; }
+.menu-principal nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.menu-principal a { color: white; background: #d81b60; padding: 9px 13px; border-radius: 18px; text-decoration: none; }
+.pagina { max-width: 1200px; margin: 0 auto 30px; padding: 20px; border-radius: 16px; background: white; box-shadow: 0 5px 18px #00000018; }
+.titulo-evidencia { margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #d7c7e8; }
+.titulo-evidencia span { color: #8e24aa; font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+.titulo-evidencia h2 { margin: 5px 0; }
+.pagina img, .pagina video { max-width: 100%; }
+.pagina-4{
+            /* Imagen de fondo a todo color con un leve sombreado oscuro para resaltar el texto */
+            background-image: linear-gradient(rgba(20, 10, 35, 0.45), rgba(20, 10, 35, 0.55)), url("recursos/aurora1.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            margin: 20px;
+        }
+.pagina-4 header, .pagina-4 main, .pagina-4 footer{
+            /* Efecto cristal oscuro translúcido (cero blanco) */
+            background-color: rgba(35, 15, 60, 0.78);
+            border: 2px solid #f3c623;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+.pagina-4 h1, .pagina-4 h2, .pagina-4 h3, .pagina-4 caption{
+            color: #ffd700;
+            text-shadow: 2px 2px 4px #000000;
+        }
+.pagina-4 nav ul{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+.pagina-4 nav a{
+            background-color: #d81b60;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: 1px solid #ffd700;
+        }
+.pagina-4 nav a:hover{
+            background-color: #ffd700;
+            color: #230f3c;
+        }
+.pagina-4 table{
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(25, 10, 45, 0.85);
+            color: #ffffff;
+            margin-top: 10px;
+        }
+.pagina-4 th{
+            background-color: #8e24aa;
+            color: #ffd700;
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #f3c623;
+        }
+.pagina-4 td{
+            padding: 10px;
+            border: 1px solid #ba68c8;
+        }
+.pagina-4 tfoot td{
+            background-color: #4a148c;
+            color: #ffd700;
+        }
+
+    
+.pagina-5{
+            background-image: linear-gradient(rgba(20, 10, 35, 0.45), rgba(20, 10, 35, 0.55)), url("recursos/cenicienta1.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            margin: 20px;
+        }
+.pagina-5 header, .pagina-5 main, .pagina-5 footer{
+            background-color: rgba(35, 15, 60, 0.78);
+            border: 2px solid #f3c623;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+        }
+.pagina-5 h1, .pagina-5 h2, .pagina-5 h3{
+            color: #ffd700;
+            text-shadow: 2px 2px 4px #000000;
+        }
+.pagina-5 nav ul{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+.pagina-5 nav a{
+            background-color: #d81b60;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: 1px solid #ffd700;
+        }
+.pagina-5 nav a:hover{
+            background-color: #ffd700;
+            color: #230f3c;
+        }
+.pagina-5 figure{
+            display: inline-block;
+            background-color: rgba(74, 20, 140, 0.75);
+            border: 1px solid #ffd700;
+            border-radius: 12px;
+            padding: 10px;
+            margin: 10px;
+            text-align: center;
+            vertical-align: top;
+            width: 210px;
+        }
+.pagina-5 figure img{
+            border-radius: 8px;
+            max-width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+.pagina-5 figcaption{
+            margin-top: 8px;
+            font-weight: bold;
+            color: #ffe082;
+        }
+.pagina-5 video{
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            margin: 10px;
+            background-color: #000000;
+        }
+.pagina-5 a.externo{
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+    
+.pagina-6{
+            background-image: linear-gradient(rgba(20, 10, 35, 0.45), rgba(20, 10, 35, 0.55)), url("recursos/tinkervel1.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            margin: 20px;
+        }
+.pagina-6 header, .pagina-6 main, .pagina-6 footer{
+            background-color: rgba(35, 15, 60, 0.78);
+            border: 2px solid #f3c623;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+        }
+.pagina-6 h1, .pagina-6 h2, .pagina-6 legend{
+            color: #ffd700;
+            text-shadow: 2px 2px 4px #000000;
+        }
+.pagina-6 nav ul{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+.pagina-6 nav a{
+            background-color: #d81b60;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: 1px solid #ffd700;
+        }
+.pagina-6 nav a:hover{
+            background-color: #ffd700;
+            color: #230f3c;
+        }
+.pagina-6 fieldset{
+            border: 1px solid #ba68c8;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: rgba(25, 10, 45, 0.65);
+        }
+.pagina-6 input, .pagina-6 select, .pagina-6 textarea{
+            background-color: #2c144d;
+            color: #ffffff;
+            border: 1px solid #ffd700;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+.pagina-6 button{
+            background-color: #d81b60;
+            color: #ffffff;
+            border: 1px solid #ffd700;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+.pagina-6 button:hover{
+            background-color: #ffd700;
+            color: #230f3c;
+        }
+
+    
+</style>
+</head>
+<body>
+<header class="menu-principal">
+<h1>Actividad 1 – Desarrollo Web</h1>
+<p>Todos los ejercicios reunidos en una sola página, manteniendo sus contenidos y estilos por evidencia.</p>
+<nav>
+<a href="#evidencia-1">GP-FE-02 · HTML semántico</a>
+<a href="#evidencia-2">GP-FE-03 · Multimedia</a>
+<a href="#evidencia-3">GP-FE-04 · Formulario</a>
+<a href="#evidencia-4">GP-FE-05 · Inicio</a>
+<a href="#evidencia-5">GP-FE-05 · Galería</a>
+<a href="#evidencia-6">GP-FE-05 · Pedidos</a>
+</nav>
+</header>
+<main>
+<section class="pagina pagina-1" id="evidencia-1"><div class="titulo-evidencia"><span>EVIDENCIA 01</span><h2>Estructura Semántica HTML5 - Evidencia GP-FE-02</h2></div>
+
+ Encabezado principal del sitio 
+
+
+<header>
+<h1>Mi Proyecto de Desarrollo Web</h1>
+<p>Construyendo interfaces accesibles y bien estructuradas con HTML5.</p>
+<!-- Menú de navegación -->
+<nav>
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#servicios">Servicios</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+</header>
+
+
+ Contenido principal y único de la página 
+
+
+<main>
+<!-- Sección temática -->
+<section id="inicio">
+<h2>Bienvenidos a nuestra plataforma</h2>
+<!-- Artículo independiente -->
+<article>
+<h3>¿Por qué usar HTML semántico?</h3>
+<p>El uso correcto de etiquetas semánticas mejora la accesibilidad para personas con discapacidad y ayuda a los motores de búsqueda a entender el contenido.</p>
+</article>
+<article>
+<h3>Buenas prácticas de código</h3>
+<p>Evitar el uso excesivo de etiquetas genéricas hace que el código sea más limpio y fácil de mantener.</p>
+</article>
+</section>
+<!-- Contenido secundario o relacionado -->
+<aside>
+<h3>Notas adicionales</h3>
+<p>Esta barra lateral contiene información complementaria al contenido principal.</p>
+</aside>
+</main>
+
+
+ Pie de página 
+
+
+<footer id="contacto">
+<p>© 2026 - Evidencia SENA Análisis y Desarrollo de Software.</p>
+</footer>
+</section>
+<section class="pagina pagina-2" id="evidencia-2"><div class="titulo-evidencia"><span>EVIDENCIA 02</span><h2>Evidencia GP-FE-03 - Contenido y Multimedia HTML5</h2></div>
+<header>
+<!-- Una sola etiqueta h1 por página -->
+<h1>Desarrollo Web Front-End con HTML5</h1>
+<p>Guía práctica sobre <strong>estructura semántica</strong>, <em>accesibilidad web</em> y manejo de recursos multimedia.</p>
+<!-- Hipervínculos internos (navegación dentro de la misma página) -->
+<nav>
+<ul>
+<li><a href="#conceptos">Conceptos Clave</a></li>
+<li><a href="#pasos">Pasos de Creación</a></li>
+<li><a href="#galeria">Imagen y Multimedia</a></li>
+<li><a href="#referencias">Enlaces Externos</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<!-- Sección con jerarquía de encabezados y lista no ordenada -->
+<section id="conceptos">
+<h2>1. Fundamentos del Marcado</h2>
+<p>El lenguaje HTML5 permite organizar la información de manera lógica. El uso de etiquetas de énfasis como <strong>negrita de importancia</strong> y <em>cursiva de énfasis</em> ayuda a los lectores de pantalla a interpretar el tono del texto.</p>
+<h3>Tecnologías esenciales del cliente</h3>
+<!-- Lista no ordenada (viñetas) -->
+<ul>
+<li><strong>HTML5:</strong> Define la estructura y el significado del contenido.</li>
+<li><strong>CSS3:</strong> Controla la presentación visual y el diseño adaptable.</li>
+<li><strong>JavaScript:</strong> Gestiona la lógica e interactividad en el navegador.</li>
+</ul>
+</section>
+<!-- Sección con lista ordenada -->
+<section id="pasos">
+<h2>2. Flujo de Trabajo Recomendado</h2>
+<p>Para construir una interfaz limpia desde cero, sigue esta secuencia ordenada:</p>
+<!-- Lista ordenada (numerada) -->
+<ol>
+<li>Planificar la estructura semántica del documento.</li>
+<li>Escribir el código HTML respetando la jerarquía de títulos (h1 a h6).</li>
+<li>Agregar textos alternativos descriptivos a todas las imágenes.</li>
+<li>Validar el archivo en el estándar oficial del W3C.</li>
+</ol>
+</section>
+<!-- Sección de imágenes y multimedia -->
+<section id="galeria">
+<h2>3. Recursos Visuales y Multimedia</h2>
+<!-- Imagen con figure, figcaption y atributo alt obligatorio -->
+<figure>
+<img alt="Imagen del personaje Mushu" src="recursos/mushu.jpg" width="350"/>
+<figcaption>Figura 1. Imagen de Mushu cargada desde recursos locales.</figcaption>
+</figure>
+<h3>Demostración Multimedia</h3>
+<p>Reproduce el siguiente recurso audiovisual con los controles integrados del navegador:</p>
+<video controls="" src="recursos/mushu.mp4" width="350">
+                Tu navegador no soporta la reproducción de video HTML5.
+            </video>
+</section>
+<!-- Sección con enlaces externos -->
+<aside id="referencias">
+<h2>Documentación Oficial</h2>
+<p>Consulta la referencia técnica en 
+                <a href="https://developer.mozilla.org/es/docs/Web/HTML" rel="noopener noreferrer" target="_blank">
+                    MDN Web Docs (abre en una pestaña nueva)
+                </a>.
+            </p>
+</aside>
+</main>
+<footer>
+<p>© 2026 - Evidencia GP-FE-03 | Programa Análisis y Desarrollo de Software - SENA.</p>
+</footer>
+</section>
+<section class="pagina pagina-3" id="evidencia-3"><div class="titulo-evidencia"><span>EVIDENCIA 03</span><h2>Formulario Accesible - Evidencia GP-FE-04</h2></div>
+<header>
+<h1>Registro de Aprendices SENA</h1>
+<p>Por favor completa todos los campos obligatorios marcados correctamente.</p>
+</header>
+<main>
+<form action="#" method="post">
+<!-- Grupo 1: Datos personales -->
+<fieldset>
+<legend>Información Personal</legend>
+<p>
+<label for="nombre">Nombre completo:</label>
+<input id="nombre" maxlength="50" minlength="3" name="nombre" placeholder="Ej. Luisa Gañan" required="" type="text"/>
+</p>
+<p>
+<label for="correo">Correo electrónico:</label>
+<input id="correo" name="correo" placeholder="usuario@correo.com" required="" type="email"/>
+</p>
+<p>
+<label for="telefono">Teléfono celular:</label>
+<input id="telefono" name="telefono" pattern="[0-9]{10}" placeholder="3001234567" required="" title="Ingresa un número de 10 dígitos" type="tel"/>
+</p>
+<p>
+<label for="edad">Edad:</label>
+<input id="edad" max="99" min="14" name="edad" required="" type="number"/>
+</p>
+<p>
+<label for="fecha_nacimiento">Fecha de nacimiento:</label>
+<input id="fecha_nacimiento" name="fecha_nacimiento" required="" type="date"/>
+</p>
+</fieldset>
+<!-- Grupo 2: Datos de cuenta y preferencias -->
+<fieldset>
+<legend>Datos de Cuenta y Formación</legend>
+<p>
+<label for="clave">Contraseña de acceso:</label>
+<input id="clave" minlength="6" name="clave" placeholder="Mínimo 6 caracteres" required="" type="password"/>
+</p>
+<p>
+<label for="jornada">Jornada de estudio:</label>
+<select id="jornada" name="jornada" required="">
+<option value="">-- Selecciona una opción --</option>
+<option value="diurna">Diurna</option>
+<option value="nocturna">Nocturna</option>
+<option value="virtual">Virtual</option>
+</select>
+</p>
+<!-- Botones de selección única (Radio) -->
+<p>Modalidad preferida:</p>
+<p>
+<input id="presencial" name="modalidad" required="" type="radio" value="presencial"/>
+<label for="presencial">Presencial</label>
+<input id="distancia" name="modalidad" type="radio" value="distancia"/>
+<label for="distancia">A distancia</label>
+</p>
+<p>
+<label for="comentarios">Observaciones adicionales:</label><br/>
+<textarea cols="40" id="comentarios" name="comentarios" placeholder="Escribe aquí tus comentarios..." rows="4"></textarea>
+</p>
+<!-- Casilla de verificación (Checkbox) -->
+<p>
+<input id="terminos" name="terminos" required="" type="checkbox"/>
+<label for="terminos">Acepto el tratamiento de datos personales y los términos del servicio.</label>
+</p>
+</fieldset>
+<p>
+<button type="submit">Enviar Registro</button>
+<button type="reset">Limpiar Formulario</button>
+</p>
+</form>
+</main>
+<footer>
+<p>© 2026 - Evidencia GP-FE-04 | Análisis y Desarrollo de Software - SENA.</p>
+</footer>
+</section>
+<section class="pagina pagina-4" id="evidencia-4"><div class="titulo-evidencia"><span>EVIDENCIA 04</span><h2>Inicio - Hilos Encantados | Amigurumis</h2></div>
+<header>
+<h1>Hilos Encantados: Universo Amigurumi</h1>
+<p>Muñecos tejidos a mano en crochet: Princesas, Villanos, Pixar y Caricaturas Clásicas.</p>
+<nav>
+<ul>
+<li><a href="#evidencia-4">Inicio y Catálogo</a></li>
+<li><a href="#evidencia-5">Galería Completa (Fotos y Videos)</a></li>
+<li><a href="#evidencia-6">Encargar Amigurumi</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section>
+<h2>Artesanía Mágica Punto por Punto</h2>
+<article>
+<h3>Creaciones únicas hechas a mano</h3>
+<p>Cada amigurumi está tejido con <strong>hilo 100% algodón de colores vibrantes</strong>, detalles bordados a mano y ojos de seguridad.</p>
+</article>
+</section>
+<section>
+<h2>Catálogo General de Colecciones</h2>
+<table>
+<caption>Precios y tamaños por línea temática de amigurumis</caption>
+<thead>
+<tr>
+<th scope="col">Colección Temática</th>
+<th scope="col">Personajes Incluidos</th>
+<th scope="col">Altura Promedio</th>
+<th scope="col">Precio por Set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Princesas y Compañeros</th>
+<td>Mulán + Mushu, Rapunzel + Pascal, Ariel, Bella, Jazmín, Aurora, Cenicienta, Blancanieves, Moana, Tiana, Valiente, Anna y Elsa</td>
+<td>24 cm</td>
+<td>$95.000</td>
+</tr>
+<tr>
+<th scope="row">Villanos Icónicos</th>
+<td>Maléfica, Úrsula, Hades y la Reina Roja</td>
+<td>27 cm</td>
+<td>$110.000</td>
+</tr>
+<tr>
+<th scope="row">Mundo Pixar</th>
+<td>Up (Carl y Russell), Monsters Inc (Mike, Sulley y Randall), Intensamente (Bing Bong), Elemental, Toy Story (Jessie), Kevin y Minions</td>
+<td>22 cm</td>
+<td>$90.000</td>
+</tr>
+<tr>
+<th scope="row">Caricaturas y Fantasía</th>
+<td>Coraje el perro cobarde, Coraline, Pucca, Gary, Tinker Bell, Vanellope, Zootopia, Alicia, El Cadáver de la Novia, Shrek, Ositos y Unicornio</td>
+<td>23 cm</td>
+<td>$88.000</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td colspan="3"><strong>Paquete Especial: 1 personaje de cada colección (4 muñecos)</strong></td>
+<td><strong>$350.000</strong></td>
+</tr>
+</tfoot>
+</table>
+</section>
+</main>
+<footer>
+<p>© 2026 - Hilos Encantados Amigurumis | Evidencia GP-FE-05 SENA.</p>
+</footer>
+</section>
+<section class="pagina pagina-5" id="evidencia-5"><div class="titulo-evidencia"><span>EVIDENCIA 05</span><h2>Galería Completa - Hilos Encantados</h2></div>
+<header>
+<h1>Galería Completa de Amigurumis y Videos</h1>
+<nav>
+<ul>
+<li><a href="#evidencia-4">Inicio y Catálogo</a></li>
+<li><a href="#evidencia-5">Galería Completa (Fotos y Videos)</a></li>
+<li><a href="#evidencia-6">Encargar Amigurumi</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<!-- SECCIÓN 1: PRINCESAS Y COMPAÑEROS -->
+<section>
+<h2>1. Princesas Disney y sus Compañeros</h2>
+<figure>
+<img alt="Amigurumi de la princesa Mulán" src="recursos/mulan1.jpeg"/>
+<figcaption>Princesa Mulán</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi del dragón Mushu" src="recursos/mushu1.jpeg"/>
+<figcaption>Dragón Mushu</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Rapunzel" src="recursos/rapuncel1.jpeg"/>
+<figcaption>Princesa Rapunzel</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi del camaleón Pascal" src="recursos/pascal.jpeg"/>
+<figcaption>Camaleón Pascal</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Ariel" src="recursos/ariel1.jpeg"/>
+<figcaption>Princesa Ariel</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Aurora" src="recursos/aurora1.jpeg"/>
+<figcaption>Princesa Aurora</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Blancanieves" src="recursos/balancanieves.jpeg"/>
+<figcaption>Blancanieves</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Bella" src="recursos/bella.jpeg"/>
+<figcaption>Princesa Bella (Versión 1)</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Bella vestido amarillo" src="recursos/bella1.jpeg"/>
+<figcaption>Princesa Bella (Versión 2)</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Bella edición especial" src="recursos/bwlla2.jpeg"/>
+<figcaption>Princesa Bella (Edición Especial)</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Cenicienta" src="recursos/cenicienta.jpeg"/>
+<figcaption>Cenicienta</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Cenicienta gala" src="recursos/cenicienta1.jpeg"/>
+<figcaption>Cenicienta Gala</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Jazmín" src="recursos/jazmin1.jpeg"/>
+<figcaption>Princesa Jazmín</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Moana" src="recursos/moana.jpeg"/>
+<figcaption>Moana</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Pocahontas" src="recursos/pocajontas.jpeg"/>
+<figcaption>Pocahontas</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Tiana" src="recursos/tiana1.jpeg"/>
+<figcaption>Princesa Tiana</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Mérida Valiente" src="recursos/valiente.jpeg"/>
+<figcaption>Mérida (Valiente)</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Mérida edición arco" src="recursos/valiente1.jpeg"/>
+<figcaption>Mérida Edición Especial</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Anna de Frozen" src="recursos/ana.jpeg"/>
+<figcaption>Princesa Anna</figcaption>
+</figure>
+</section>
+<!-- SECCIÓN 2: VILLANOS -->
+<section>
+<h2>2. Villanos Icónicos</h2>
+<figure>
+<img alt="Amigurumi de Maléfica" src="recursos/malefica1.jpeg"/>
+<figcaption>Maléfica</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Úrsula" src="recursos/ursula1.jpeg"/>
+<figcaption>Úrsula</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Hades" src="recursos/ades1.jpeg"/>
+<figcaption>Hades</figcaption>
+</figure>
+</section>
+<!-- SECCIÓN 3: PIXAR Y PELÍCULAS ANIMADAS -->
+<section>
+<h2>3. Mundo Pixar y Películas Animadas</h2>
+<figure>
+<img alt="Amigurumi de Bing Bong" src="recursos/bing.jpeg"/>
+<figcaption>Bing Bong (Intensamente)</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Elemental" src="recursos/elemental1.jpeg"/>
+<figcaption>Elemental</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Jessie Toy Story" src="recursos/jessie1.jpeg"/>
+<figcaption>Vaquera Jessie</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi del ave Kevin de Up" src="recursos/kevin1.jpeg"/>
+<figcaption>Ave Kevin (Up)</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Up" src="recursos/up1.jpeg"/>
+<figcaption>Personaje de Up</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Mike Wazowski" src="recursos/mike1.jpeg"/>
+<figcaption>Mike Wazowski</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Sulley Monsters Inc" src="recursos/monster%20inc1.jpeg"/>
+<figcaption>Sulley (Monsters Inc)</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Randall" src="recursos/randal.jpeg"/>
+<figcaption>Randall Boggs</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Minion" src="recursos/miniuns1.jpeg"/>
+<figcaption>Minion</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Zootopia" src="recursos/zootopia1.jpeg"/>
+<figcaption>Zootopia</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Vanellope" src="recursos/vanelope.jpeg"/>
+<figcaption>Vanellope</figcaption>
+</figure>
+</section>
+<!-- SECCIÓN 4: CARICATURAS Y FANTASÍA -->
+<section>
+<h2>4. Caricaturas Clásicas y Fantasía</h2>
+<figure>
+<img alt="Amigurumi de Alicia en el País de las Maravillas" src="recursos/alicia.jpeg"/>
+<figcaption>Alicia</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Coraje el perro cobarde" src="recursos/coraje1.jpeg"/>
+<figcaption>Coraje el Perro Cobarde</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Coraline" src="recursos/coraline1.jpeg"/>
+<figcaption>Coraline</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de El Cadáver de la Novia" src="recursos/novia1.jpeg"/>
+<figcaption>La Novia Cadáver</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Pucca" src="recursos/puca1.jpeg"/>
+<figcaption>Pucca</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi del caracol Gary" src="recursos/gari1.jpeg"/>
+<figcaption>Caracol Gary</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Tinker Bell" src="recursos/tinkervel1.jpeg"/>
+<figcaption>Tinker Bell</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Shrek" src="recursos/shuek1.jpeg"/>
+<figcaption>Shrek</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Ositos" src="recursos/osos1.jpeg"/>
+<figcaption>Ositos Cariñositos</figcaption>
+</figure>
+<figure>
+<img alt="Amigurumi de Unicornio" src="recursos/uniciarnio1.jpeg"/>
+<figcaption>Unicornio Mágico</figcaption>
+</figure>
+</section>
+<!-- SECCIÓN 5: VIDEOS DESTACADOS -->
+<section>
+<h2>5. Videos de Nuestra Colección</h2>
+<p>Mira nuestros amigurumis en movimiento:</p>
+<video controls="" src="recursos/mulan.mp4" width="240"></video>
+<video controls="" src="recursos/mushu.mp4" width="240"></video>
+<video controls="" src="recursos/malefica.mp4" width="240"></video>
+<video controls="" src="recursos/ursula.mp4" width="240"></video>
+<video controls="" src="recursos/rapuncel.mp4" width="240"></video>
+<video controls="" src="recursos/pascal2.mp4" width="240"></video>
+<video controls="" src="recursos/ariel.mp4" width="240"></video>
+<video controls="" src="recursos/elsa.mp4" width="240"></video>
+<video controls="" src="recursos/moana.mp4" width="240"></video>
+<video controls="" src="recursos/tiana.mp4" width="240"></video>
+<video controls="" src="recursos/ades.mp4" width="240"></video>
+<video controls="" src="recursos/reinaroja.mp4" width="240"></video>
+<video controls="" src="recursos/coraje.mp4" width="240"></video>
+<video controls="" src="recursos/coraline.mp4" width="240"></video>
+<video controls="" src="recursos/novia.mp4" width="240"></video>
+<video controls="" src="recursos/bing_bong.mp4" width="240"></video>
+<video controls="" src="recursos/elemental.mp4" width="240"></video>
+<video controls="" src="recursos/jessie.mp4" width="240"></video>
+<video controls="" src="recursos/kevin.mp4" width="240"></video>
+<video controls="" src="recursos/up.mp4" width="240"></video>
+<video controls="" src="recursos/mike.mp4" width="240"></video>
+<video controls="" src="recursos/monster%20inc.mp4" width="240"></video>
+<video controls="" src="recursos/miniuns.mp4" width="240"></video>
+<video controls="" src="recursos/zootopia.mp4" width="240"></video>
+<video controls="" src="recursos/puca.mp4" width="240"></video>
+<video controls="" src="recursos/gari.mp4" width="240"></video>
+<video controls="" src="recursos/tinkervel.mp4" width="240"></video>
+<video controls="" src="recursos/shuek.mp4" width="240"></video>
+<video controls="" src="recursos/ositos.mp4" width="240"></video>
+<video controls="" src="recursos/unicornio.mp4" width="240"></video>
+<video controls="" src="recursos/luciernaga.mp4" width="240"></video>
+</section>
+<section>
+<h2>Cuidados para tus Amigurumis</h2>
+<ol>
+<li>Lavar exclusivamente a mano con agua fría y jabón suave.</li>
+<li>No retorcer el tejido para conservar la forma del relleno.</li>
+<li>Secar a la sombra sobre una superficie plana.</li>
+</ol>
+</section>
+<aside>
+<h2>Comunidad Crochet</h2>
+<p>Descubre más patrones de tejido en 
+                <a class="externo" href="https://www.ravelry.com/" rel="noopener noreferrer" target="_blank">
+                    Ravelry (comunidad internacional de tejido)
+                </a>.
+            </p>
+</aside>
+</main>
+<footer>
+<p>© 2026 - Hilos Encantados Amigurumis | Evidencia GP-FE-05 SENA.</p>
+</footer>
+</section>
+<section class="pagina pagina-6" id="evidencia-6"><div class="titulo-evidencia"><span>EVIDENCIA 06</span><h2>Pedidos - Hilos Encantados | Amigurumis</h2></div>
+<header>
+<h1>Realiza tu Pedido Personalizado</h1>
+<p>Elige tu princesa, villano o personaje animado favorito.</p>
+<nav>
+<ul>
+<li><a href="#evidencia-4">Inicio y Catálogo</a></li>
+<li><a href="#evidencia-5">Galería Completa (Fotos y Videos)</a></li>
+<li><a href="#evidencia-6">Encargar Amigurumi</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section>
+<h2>Formulario de Encargo</h2>
+<form action="#" method="post">
+<fieldset>
+<legend>Datos de Envío</legend>
+<p>
+<label for="cliente">Nombre completo:</label>
+<input id="cliente" minlength="3" name="cliente" placeholder="Ej. Luisa Gañan" required="" type="text"/>
+</p>
+<p>
+<label for="correo">Correo electrónico:</label>
+<input id="correo" name="correo" placeholder="correo@ejemplo.com" required="" type="email"/>
+</p>
+<p>
+<label for="celular">WhatsApp de contacto:</label>
+<input id="celular" name="celular" pattern="[0-9]{10}" placeholder="3001234567" required="" type="tel"/>
+</p>
+<p>
+<label for="fecha_entrega">Fecha deseada de entrega:</label>
+<input id="fecha_entrega" name="fecha_entrega" required="" type="date"/>
+</p>
+</fieldset>
+<fieldset>
+<legend>Detalles del Amigurumi</legend>
+<p>
+<label for="personaje">Elige el personaje o dúo:</label>
+<select id="personaje" name="personaje" required="">
+<option value="">-- Selecciona un personaje --</option>
+<option value="mulan_mushu">Princesa Mulán + Mushu</option>
+<option value="malefica">Maléfica</option>
+<option value="ursula">Úrsula</option>
+<option value="rapunzel_pascal">Rapunzel + Pascal</option>
+<option value="ariel">Princesa Ariel</option>
+<option value="bella">Princesa Bella</option>
+<option value="cenicienta">Cenicienta</option>
+<option value="aurora">Princesa Aurora</option>
+<option value="blancanieves">Blancanieves</option>
+<option value="moana">Moana</option>
+<option value="tiana">Princesa Tiana</option>
+<option value="valiente">Mérida (Valiente)</option>
+<option value="frozen">Anna y Elsa</option>
+<option value="pixar">Personaje Pixar (Up, Monsters Inc, Intensamente, Jessie)</option>
+<option value="caricaturas">Caricaturas (Coraje, Coraline, Pucca, Gary, Shrek, Tinker Bell)</option>
+</select>
+</p>
+<p>
+<label for="cantidad">Cantidad de unidades:</label>
+<input id="cantidad" max="10" min="1" name="cantidad" required="" type="number" value="1"/>
+</p>
+<p>Empaque de regalo:</p>
+<p>
+<input id="caja_magica" name="empaque" required="" type="radio" value="caja"/>
+<label for="caja_magica">Caja temática de cuento</label>
+<input id="bolsa_tela" name="empaque" type="radio" value="bolsa"/>
+<label for="bolsa_tela">Bolsa ecológica bordada</label>
+</p>
+<p>
+<label for="detalles">Personalización extra (colores o accesorios):</label><br/>
+<textarea cols="40" id="detalles" name="detalles" placeholder="Ej. Quisiera a Mulán con su espada o a Maléfica con su bastón..." rows="4"></textarea>
+</p>
+<p>
+<input id="abono" name="abono" required="" type="checkbox"/>
+<label for="abono">Entiendo que los amigurumis tejidos a mano requieren 5 días hábiles de elaboración.</label>
+</p>
+</fieldset>
+<p>
+<button type="submit">Confirmar Pedido</button>
+<button type="reset">Borrar Datos</button>
+</p>
+</form>
+</section>
+</main>
+<footer>
+<p>© 2026 - Hilos Encantados Amigurumis | Evidencia GP-FE-05 SENA.</p>
+</footer>
+</section>
+</main>
+</body>
+</html>
